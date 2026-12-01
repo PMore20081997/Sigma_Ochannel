@@ -57,8 +57,39 @@ codeunit 90039 "Update Channel Customer"
                             if L_WebCustomer."Bill to Customer Name" <> L_BilltoCustomer.Name then begin
                                 L_WebCustomer."Bill to Customer Name" := L_BilltoCustomer.Name;
                             end;
+
+                            if L_WebCustomer."Billing Address" <> L_BilltoCustomer.Address then begin
+                                L_WebCustomer."Billing Address" := L_BilltoCustomer.Address;
+                                L_Modified := true;
+                            end;
+
+                            if L_WebCustomer."Billing Address 2" <> L_BilltoCustomer."Address 2" then begin
+                                L_WebCustomer."Billing Address 2" := L_BilltoCustomer."Address 2";
+                                L_Modified := true;
+                            end;
+
+                            if L_WebCustomer."Billing City" <> L_BilltoCustomer.City then begin
+                                L_WebCustomer."Billing City" := L_BilltoCustomer.City;
+                                L_Modified := true;
+                            end;
+
+                            if L_WebCustomer."Billing Country" <> L_BilltoCustomer."Country/Region Code" then begin
+                                L_WebCustomer."Billing Country" := L_BilltoCustomer."Country/Region Code";
+                                L_Modified := true;
+                            end;
+
+                            if L_WebCustomer."Billing Post Code" <> L_BilltoCustomer."Post Code" then begin
+                                L_WebCustomer."Billing Post Code" := L_BilltoCustomer."Post Code";
+                                L_Modified := true;
+                            end;
                         end else begin
                             L_WebCustomer."Bill to Customer Name" := '';
+
+                            L_WebCustomer."Billing Address" := '';
+                            L_WebCustomer."Billing Address 2" := '';
+                            L_WebCustomer."Billing City" := '';
+                            L_WebCustomer."Billing Country" := '';
+                            L_WebCustomer."Billing Post Code" := '';
                         end;
                         L_Modified := true;
                     end;
@@ -88,43 +119,6 @@ codeunit 90039 "Update Channel Customer"
 
                         if L_WebCustomer."Post Code" <> L_Customer."Post Code" then begin
                             L_WebCustomer."Post Code" := L_Customer."Post Code";
-                            L_Modified := true;
-                        end;
-
-                        //Billing Address++
-                        L_BilltoCustomer.Reset();
-                        L_BilltoCustomer.SetRange("No.", L_Customer."Bill-to Customer No.");
-                        if L_BilltoCustomer.FindFirst() then begin
-                            if L_WebCustomer."Billing Address" <> L_BilltoCustomer.Address then begin
-                                L_WebCustomer."Billing Address" := L_BilltoCustomer.Address;
-                                L_Modified := true;
-                            end;
-
-                            if L_WebCustomer."Billing Address 2" <> L_BilltoCustomer."Address 2" then begin
-                                L_WebCustomer."Billing Address 2" := L_BilltoCustomer."Address 2";
-                                L_Modified := true;
-                            end;
-
-                            if L_WebCustomer."Billing City" <> L_BilltoCustomer.City then begin
-                                L_WebCustomer."Billing City" := L_BilltoCustomer.City;
-                                L_Modified := true;
-                            end;
-
-                            if L_WebCustomer."Billing Country" <> L_BilltoCustomer."Country/Region Code" then begin
-                                L_WebCustomer."Billing Country" := L_BilltoCustomer."Country/Region Code";
-                                L_Modified := true;
-                            end;
-
-                            if L_WebCustomer."Billing Post Code" <> L_BilltoCustomer."Post Code" then begin
-                                L_WebCustomer."Billing Post Code" := L_BilltoCustomer."Post Code";
-                                L_Modified := true;
-                            end;
-                        end else begin
-                            L_WebCustomer."Billing Address" := '';
-                            L_WebCustomer."Billing Address 2" := '';
-                            L_WebCustomer."Billing City" := '';
-                            L_WebCustomer."Billing Country" := '';
-                            L_WebCustomer."Billing Post Code" := '';
                             L_Modified := true;
                         end;
 

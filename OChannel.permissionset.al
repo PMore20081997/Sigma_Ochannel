@@ -314,5 +314,8 @@ permissionset 90000 OChannel
         codeunit "Process Price Push Queue" = X,
         page "LifeRay Price Queues" = X,
         report "Delete Liferay Error Logs" = X,
-        codeunit "Job Queue Chain Mgt." = X;
+        codeunit "Job Queue Chain Mgt." = X,
+        codeunit "OCH Reten. Pol. Install" = X,
+        codeunit "OCH Reten. Pol. Mgt." = X,
+        codeunit "OCH Reten. Pol. Upgrade" = X;
 }
