@@ -1448,8 +1448,12 @@ codeunit 90038 "POD Father Integration"
                         LineObj.Add('qtyDecimalPlaces', 1);
                         LineObj.Add('productBarcode', L_SalesInvoiceHeader."Order No.");
                         LinesArray.Add(LineObj);
-                    end else
-                        Error('No sales invoice line found');
+                    end else begin
+                        if GuiAllowed = true then
+                            Error('Job sync failed. Error: No sales invoice line found. Document No.: %1', L_SalesInvoiceHeader."No.")
+                        else
+                            InsertErrorLog(Database::"Sales Invoice Header", L_SalesInvoiceHeader."No.", 'Job sync failed. Error: No sales invoice line found');
+                    end;
                     #Endregion New Code+++
                 end else begin
                     // //Item lines for KNAPP Orders+++++++
@@ -1553,11 +1557,18 @@ codeunit 90038 "POD Father Integration"
                                 end;
                                 L_ToteNo := L_KnappOrderResponse."Load Unit";
                             until L_KnappOrderResponse.Next() = 0;
-                        end else
-                            Error('No sales invoice line found');
-
-                    end else
-                        Error('No sales invoice line found');
+                        end else begin
+                            if GuiAllowed = true then
+                                Error('Job sync failed. Error: No sales invoice line found. Document No.: %1', L_SalesInvoiceHeader."No.")
+                            else
+                                InsertErrorLog(Database::"Sales Invoice Header", L_SalesInvoiceHeader."No.", 'Job sync failed. Error: No sales invoice line found');
+                        end;
+                    end else begin
+                        if GuiAllowed = true then
+                            Error('Job sync failed. Error: No sales invoice line found. Document No.: %1', L_SalesInvoiceHeader."No.")
+                        else
+                            InsertErrorLog(Database::"Sales Invoice Header", L_SalesInvoiceHeader."No.", 'Job sync failed. Error: No sales invoice line found');
+                    end;
                     #EndRegion New Code+++
                 end;
             end;
