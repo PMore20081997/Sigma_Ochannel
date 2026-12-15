@@ -58,6 +58,24 @@ page 90023 "Web Buffer"
                     end;
                 end;
             }
+            action("Delete Selected Lines")
+            {
+                ApplicationArea = All;
+
+                trigger OnAction()
+                var
+                    WebBuffer: Record "Web Buffer";
+                begin
+                    Clear(WebBuffer);
+                    WebBuffer := Rec;
+                    CurrPage.SetSelectionFilter(WebBuffer);
+                    if WebBuffer.FindSet() then begin
+                        repeat
+                            WebBuffer.Delete();
+                        until WebBuffer.Next() = 0;
+                    end;
+                end;
+            }
 
             // action("Update Trade Partner Code")
             // {

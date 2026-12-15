@@ -118,10 +118,10 @@ page 90003 "Web Order List"
                     ApplicationArea = All;
                     Caption = 'Special Order';
                 }
-                field("Consolidated Order"; Rec."Consolidated Order")
-                {
-                    ApplicationArea = all;
-                }
+                // field("Consolidated Order"; Rec."Consolidated Order")
+                // {
+                //     ApplicationArea = all;
+                // }
                 field("Sales Order Created"; Rec."Sales Order Created")
                 {
                     ApplicationArea = all;
