@@ -142,9 +142,9 @@ report 90000 "Process Web Orders"
                 var
                     L_OchannelGenSetup: Record "General Setup - Channels";
                 begin
-                    //++
-                    IF "Trade Partner".Code = 'LIFERAY' then
-                        InterimSH.SetRange("Consolidated Order", true);
+                    // //++
+                    // IF "Trade Partner".Code = 'LIFERAY' then
+                    //     InterimSH.SetRange("Consolidated Order", true);
 
 
 
@@ -253,13 +253,13 @@ report 90000 "Process Web Orders"
             NoOfItems := NoOfItems::Everything;
         end;
 
-        trigger OnQueryClosePage(CloseAction: Action): Boolean
-        begin
-            if CloseAction = CloseAction::OK then begin
-                if G_ChannelCode = '' then
-                    Error('Channel Code should not be blank');
-            end;
-        end;
+        // trigger OnQueryClosePage(CloseAction: Action): Boolean
+        // begin
+        //     if CloseAction = CloseAction::OK then begin
+        //         if G_ChannelCode = '' then
+        //             Error('Channel Code should not be blank');
+        //     end;
+        // end;
 
     }
 
